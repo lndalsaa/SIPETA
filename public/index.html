@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Data Kependudukan Kota Tasikmalaya 2025</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <div class="logo-text">
+          <span>DISDUKCAPIL</span>
+          <span class="logo-subtitle">KOTA TASIKMALAYA</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li class="nav-item active"><a href="index.html"><i data-lucide="layout-dashboard"></i> Beranda</a></li>
+        <li class="nav-item"><a href="peta.html"><i data-lucide="map-pin"></i> Peta GIS</a></li>
+        <li class="nav-item"><a href="data.html"><i data-lucide="bar-chart-3"></i> Profil Kecamatan</a></li>
+        <li class="nav-item"><a href="pelayanan.html"><i data-lucide="clipboard-list"></i> Pelayanan & IKM</a></li>
+        <li class="nav-item"><a href="admin.html"><i data-lucide="shield-check"></i> Admin</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero container animate-fade-in">
+    <div class="hero-badge">
+      <i data-lucide="sparkles"></i> Data Agregat Kependudukan 2025
+    </div>
+    <h1>Portal Statistik Kependudukan <span>Kota Tasikmalaya</span></h1>
+    <p>Akses data kependudukan dinamis, panduan layanan pencatatan sipil, serta visualisasi geospasial real-time berbasis pangkalan data terintegrasi.</p>
+  </header>
+
+  <main class="container mb-4">
+    <!-- Statistic Grid Summary -->
+    <div class="stat-grid animate-fade-in delay-1">
+      
+      <div class="glass-panel stat-card">
+        <div class="stat-icon"><i data-lucide="users-2"></i></div>
+        <div class="stat-value" id="stat-total-penduduk">-</div>
+        <div class="stat-label">Total Penduduk</div>
+        <div class="stat-meta">Seluruh Kecamatan</div>
+      </div>
+      
+      <div class="glass-panel stat-card accent-green">
+        <div class="stat-icon"><i data-lucide="home"></i></div>
+        <div class="stat-value" id="stat-total-kk">-</div>
+        <div class="stat-label">Total Kepala Keluarga</div>
+        <div class="stat-meta">Tercatat di KK</div>
+      </div>
+      
+      <div class="glass-panel stat-card accent-vanilla">
+        <div class="stat-icon"><i data-lucide="git-merge"></i></div>
+        <div class="stat-value" id="stat-sex-ratio">-</div>
+        <div class="stat-label">Rasio Jenis Kelamin</div>
+        <div class="stat-meta" id="stat-sex-ratio-meta">Laki-laki / Perempuan</div>
+      </div>
+      
+      <div class="glass-panel stat-card">
+        <div class="stat-icon"><i data-lucide="award"></i></div>
+        <div class="stat-value" id="stat-ikm-score">-</div>
+        <div class="stat-label">Indeks Kepuasan (IKM)</div>
+        <div class="stat-meta" id="stat-ikm-quality">Mutu Pelayanan</div>
+      </div>
+
+    </div>
+
+    <!-- Highlight Cards: Highest and Lowest Population -->
+    <div class="stat-grid animate-fade-in delay-2" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+      
+      <div class="glass-panel" style="display: flex; align-items: center; gap: 20px; border-left: 5px solid var(--celtic-blue);">
+        <div style="background: rgba(57, 113, 184, 0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--celtic-blue); font-size: 1.5rem; flex-shrink:0;">
+          <i data-lucide="trending-up"></i>
+        </div>
+        <div>
+          <div style="font-size: 0.8rem; font-weight: 700; color: rgba(52, 59, 27, 0.5); text-transform: uppercase;">Kecamatan Terpadat</div>
+          <div style="font-size: 1.6rem; font-weight: 800; line-height: 1.2; margin: 4px 0;" id="stat-dense-kec">-</div>
+          <div style="font-size: 0.85rem; color: rgba(52, 59, 27, 0.7);" id="stat-dense-val">- jiwa</div>
+        </div>
+      </div>
+
+      <div class="glass-panel" style="display: flex; align-items: center; gap: 20px; border-left: 5px solid var(--tea-green);">
+        <div style="background: rgba(200, 214, 155, 0.25); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #647b19; font-size: 1.5rem; flex-shrink:0;">
+          <i data-lucide="trending-down"></i>
+        </div>
+        <div>
+          <div style="font-size: 0.8rem; font-weight: 700; color: rgba(52, 59, 27, 0.5); text-transform: uppercase;">Kecamatan Terendah</div>
+          <div style="font-size: 1.6rem; font-weight: 800; line-height: 1.2; margin: 4px 0;" id="stat-sparse-kec">-</div>
+          <div style="font-size: 0.85rem; color: rgba(52, 59, 27, 0.7);" id="stat-sparse-val">- jiwa</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Visualizations: Charts Grid -->
+    <div class="charts-grid animate-fade-in delay-3 mt-4">
+      
+      <!-- Population Chart (Large Column) -->
+      <div class="glass-panel">
+        <div class="chart-header">
+          <h3 class="chart-title"><i data-lucide="bar-chart-3" style="color: var(--celtic-blue); vertical-align: middle; margin-right: 8px;"></i> Jumlah Penduduk per Kecamatan</h3>
+          <div style="font-size: 0.8rem; font-weight: 600; color: rgba(52, 59, 27, 0.5);">Tahun 2025</div>
+        </div>
+        <div class="chart-body">
+          <canvas id="chart-penduduk"></canvas>
+        </div>
+      </div>
+
+      <!-- Education Distribution (Small Column) -->
+      <div class="glass-panel">
+        <div class="chart-header">
+          <h3 class="chart-title"><i data-lucide="graduation-cap" style="color: var(--celtic-blue); vertical-align: middle; margin-right: 8px;"></i> Tingkat Pendidikan</h3>
+        </div>
+        <div class="chart-body" style="min-height: 250px; display: flex; align-items: center; justify-content: center;">
+          <canvas id="chart-pendidikan"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Visualizations Row 2 (Full Width Age Distribution) -->
+    <div class="glass-panel animate-fade-in delay-4">
+      <div class="chart-header">
+        <h3 class="chart-title"><i data-lucide="baby" style="color: var(--celtic-blue); vertical-align: middle; margin-right: 8px;"></i> Distribusi Kelompok Usia Kependudukan</h3>
+      </div>
+      <div class="chart-body" style="height: 350px;">
+        <canvas id="chart-usia"></canvas>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Dinas Kependudukan dan Pencatatan Sipil Kota Tasikmalaya. Hak Cipta Dilindungi.</p>
+      <p style="font-size: 0.8rem; color: rgba(52, 59, 27, 0.45);">Website ini dikembangkan dengan standardisasi modern glassmorphism, terhubung ke pangkalan data SQLite dinamis.</p>
+    </div>
+  </footer>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Page Script -->
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

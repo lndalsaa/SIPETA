@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Administrator - Disdukcapil Tasikmalaya 2025</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="admin.html" class="logo">
+        <div class="logo-text">
+          <span>DISDUKCAPIL</span>
+          <span class="logo-subtitle">ADMINISTRATOR</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li class="nav-item active"><a href="admin.html"><i data-lucide="shield-check"></i> Admin Panel</a></li>
+        <li class="nav-item"><a href="#" id="btn-logout" style="color: #d9534f;"><i data-lucide="log-out"></i> Keluar</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Banner -->
+  <header class="hero container animate-fade-in" style="padding: 40px 0 20px;">
+    <h1>Panel Kontrol <span>Administrator</span></h1>
+    <p>Kelola data demografi wilayah, konfigurasi panduan persyaratan pelayanan, serta tinjau umpan balik kuesioner dari masyarakat.</p>
+  </header>
+
+  <main class="container mb-4">
+    <div class="admin-layout animate-fade-in delay-1">
+      
+      <!-- Sidebar Control Navigation -->
+      <aside class="glass-panel admin-nav" style="align-self: flex-start;">
+        <div class="admin-nav-item active" data-target="sec-kecamatan">
+          <i data-lucide="map"></i> Data Wilayah
+        </div>
+        <div class="admin-nav-item" data-target="sec-pelayanan">
+          <i data-lucide="clipboard"></i> Konfig Pelayanan
+        </div>
+        <div class="admin-nav-item" data-target="sec-survei">
+          <i data-lucide="message-square"></i> Hasil Survei IKM
+        </div>
+      </aside>
+
+      <!-- Content Area -->
+      <div class="glass-panel" style="min-height: 450px;">
+        
+        <!-- SECTION 1: KECAMATAN MANAGEMENT -->
+        <section id="sec-kecamatan" class="admin-content-section active">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+            <h2 style="font-weight: 800;"><i data-lucide="map" style="color: var(--celtic-blue); vertical-align: middle; margin-right: 8px;"></i> Kelola Data Kecamatan</h2>
+            <div>
+              <button id="btn-add-kec" class="btn btn-primary btn-sm"><i data-lucide="plus-circle"></i> Tambah Data Wilayah</button>
+              <button id="btn-import-excel" class="btn btn-secondary btn-sm" style="background: #27ae60; color: white; border: none; margin-left: 8px;"><i data-lucide="file-spreadsheet"></i> Impor Data Excel</button>
+            </div>
+          </div>
+
+          <!-- Period Selector Bar -->
+          <div style="background: rgba(255,255,255,0.7); padding: 12px 18px; border-radius: 12px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; border: 1px solid rgba(0,0,0,0.08);">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <label for="select-periode-admin" style="font-weight: 700; font-size: 0.85rem; color: var(--dark-brown);">
+                <i data-lucide="calendar" style="width:16px; height:16px; vertical-align:middle; margin-right:4px; color: var(--celtic-blue);"></i> Pilih Periode DKB:
+              </label>
+              <select id="select-periode-admin" class="form-control" style="font-weight: 700; width: auto; padding: 6px 12px; cursor: pointer;">
+                <option value="">Memuat periode...</option>
+              </select>
+            </div>
+            <span style="font-size: 0.8rem; font-weight: 600; color: rgba(52,59,27,0.7);">Menampilkan data wilayah per periode DKB (2020 - 2025)</span>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama Wilayah</th>
+                  <th style="text-align: right;">Penduduk</th>
+                  <th style="text-align: right;">Jumlah KK</th>
+                  <th style="text-align: right;">Luas (km²)</th>
+                  <th>Kordinat (Lat, Lng)</th>
+                  <th style="text-align: center;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-kec-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 2: SERVICES CONFIGURATION -->
+        <section id="sec-pelayanan" class="admin-content-section">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+            <h2 style="font-weight: 800;"><i data-lucide="clipboard" style="color: var(--celtic-blue); vertical-align: middle; margin-right: 8px;"></i> Konfigurasi Alur & Pelayanan</h2>
+            <button id="btn-add-srv" class="btn btn-primary btn-sm"><i data-lucide="plus-circle"></i> Tambah Panduan Layanan</button>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama Layanan</th>
+                  <th>SOP Waktu</th>
+                  <th>Biaya / Tarif</th>
+                  <th>Lokasi Loket</th>
+                  <th style="text-align: center;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-srv-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 3: SURVEY RESPONDENTS AUDITING -->
+        <section id="sec-survei" class="admin-content-section">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+            <h2 style="font-weight: 800;"><i data-lucide="message-square" style="color: var(--celtic-blue); vertical-align: middle; margin-right: 8px;"></i> Laporan Survei Kepuasan</h2>
+            <button id="btn-export-csv" class="btn btn-success btn-sm"><i data-lucide="file-text"></i> Ekspor Laporan CSV</button>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama Responden</th>
+                  <th>NIK</th>
+                  <th>Layanan Dinilai</th>
+                  <th style="text-align: center;">Skor</th>
+                  <th>Saran Masukan</th>
+                  <th style="text-align: center;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-surv-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- MODAL: KECAMATAN FORM (CREATE & EDIT) -->
+  <div id="modal-kecamatan" class="modal">
+    <div class="glass-panel modal-content animate-fade-in" style="background: var(--ivory);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 id="modal-kec-title" style="font-weight: 800;">Tambah Data Kecamatan</h3>
+        <button class="btn btn-secondary btn-sm modal-close-btn" style="border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; padding:0;"><i data-lucide="x"></i></button>
+      </div>
+
+      <form id="form-kecamatan">
+        <input type="hidden" id="kec-id">
+        
+        <div class="form-row">
+          <div class="form-group" style="flex: 2;">
+            <label for="kec-nama">Nama Kecamatan</label>
+            <input type="text" id="kec-nama" class="form-control" required placeholder="Contoh: Purbaratu">
+          </div>
+          <div class="form-group">
+            <label for="kec-tahun">Tahun DKB</label>
+            <input type="number" id="kec-tahun" class="form-control" required min="2020" max="2030" value="2025">
+          </div>
+          <div class="form-group">
+            <label for="kec-semester">Semester</label>
+            <select id="kec-semester" class="form-control" required>
+              <option value="1">Semester 01</option>
+              <option value="2" selected>Semester 02</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kec-lat">Latitude</label>
+            <input type="number" step="any" id="kec-lat" class="form-control" required placeholder="-7.3225">
+          </div>
+          <div class="form-group">
+            <label for="kec-lng">Longitude</label>
+            <input type="number" step="any" id="kec-lng" class="form-control" required placeholder="108.2485">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kec-luas">Luas Wilayah (km²)</label>
+            <input type="number" step="any" id="kec-luas" class="form-control" required placeholder="12.33">
+          </div>
+          <div class="form-group">
+            <label for="kec-penduduk">Total Penduduk (Jiwa)</label>
+            <input type="number" id="kec-penduduk" class="form-control" required placeholder="45000">
+          </div>
+          <div class="form-group">
+            <label for="kec-kk">Jumlah KK</label>
+            <input type="number" id="kec-kk" class="form-control" required placeholder="13000">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kec-laki">Laki-Laki</label>
+            <input type="number" id="kec-laki" class="form-control" required placeholder="22000">
+          </div>
+          <div class="form-group">
+            <label for="kec-perempuan">Perempuan</label>
+            <input type="number" id="kec-perempuan" class="form-control" required placeholder="23000">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kec-wajib-ktp">Wajib KTP</label>
+            <input type="number" id="kec-wajib-ktp" class="form-control" required placeholder="33000">
+          </div>
+          <div class="form-group">
+            <label for="kec-kia">Pemilik KIA</label>
+            <input type="number" id="kec-kia" class="form-control" required placeholder="7600">
+          </div>
+        </div>
+
+        <h4 style="font-size: 0.85rem; font-weight: 800; border-top: 1px solid rgba(52, 59, 27, 0.1); padding-top: 16px; margin: 16px 0 8px; text-transform: uppercase;">Komposisi Pendidikan</h4>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kec-edu-sd">SD</label>
+            <input type="number" id="kec-edu-sd" class="form-control" required placeholder="11200">
+          </div>
+          <div class="form-group">
+            <label for="kec-edu-smp">SMP</label>
+            <input type="number" id="kec-edu-smp" class="form-control" required placeholder="8900">
+          </div>
+          <div class="form-group">
+            <label for="kec-edu-sma">SMA</label>
+            <input type="number" id="kec-edu-sma" class="form-control" required placeholder="15700">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kec-edu-dip">Diploma</label>
+            <input type="number" id="kec-edu-dip" class="form-control" required placeholder="2200">
+          </div>
+          <div class="form-group">
+            <label for="kec-edu-s1">Sarjana (S1)</label>
+            <input type="number" id="kec-edu-s1" class="form-control" required placeholder="5800">
+          </div>
+          <div class="form-group">
+            <label for="kec-edu-s2">Pascasarjana</label>
+            <input type="number" id="kec-edu-s2" class="form-control" required placeholder="900">
+          </div>
+        </div>
+
+        <h4 style="font-size: 0.85rem; font-weight: 800; border-top: 1px solid rgba(52, 59, 27, 0.1); padding-top: 16px; margin: 16px 0 8px; text-transform: uppercase;">Komposisi Usia</h4>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kec-usia-balita">Balita (0-5)</label>
+            <input type="number" id="kec-usia-balita" class="form-control" required placeholder="3500">
+          </div>
+          <div class="form-group">
+            <label for="kec-usia-anak">Anak (6-12)</label>
+            <input type="number" id="kec-usia-anak" class="form-control" required placeholder="5400">
+          </div>
+          <div class="form-group">
+            <label for="kec-usia-remaja">Remaja (13-18)</label>
+            <input type="number" id="kec-usia-remaja" class="form-control" required placeholder="6700">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kec-usia-dewasa">Dewasa (19-59)</label>
+            <input type="number" id="kec-usia-dewasa" class="form-control" required placeholder="23800">
+          </div>
+          <div class="form-group">
+            <label for="kec-usia-lansia">Lansia (60+)</label>
+            <input type="number" id="kec-usia-lansia" class="form-control" required placeholder="5400">
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 24px;">
+          <button type="submit" class="btn btn-primary" style="flex: 1; justify-content: center; font-weight: 800;">Simpan Data Wilayah</button>
+          <button type="button" class="btn btn-secondary modal-close-btn" style="flex: 1; justify-content: center;">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PELAYANAN FORM (CREATE & EDIT) -->
+  <div id="modal-pelayanan" class="modal">
+    <div class="glass-panel modal-content animate-fade-in" style="background: var(--ivory);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 id="modal-srv-title" style="font-weight: 800;">Tambah Panduan Layanan</h3>
+        <button class="btn btn-secondary btn-sm modal-close-btn" style="border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; padding:0;"><i data-lucide="x"></i></button>
+      </div>
+
+      <form id="form-pelayanan">
+        <input type="hidden" id="srv-id">
+
+        <div class="form-group">
+          <label for="srv-nama">Nama Layanan</label>
+          <input type="text" id="srv-nama" class="form-control" required placeholder="Contoh: Pembuatan Kartu Identitas Anak">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="srv-waktu">SOP Estimasi Waktu</label>
+            <input type="text" id="srv-waktu" class="form-control" required placeholder="Contoh: 1 Hari Kerja">
+          </div>
+          <div class="form-group">
+            <label for="srv-biaya">Biaya Pelayanan</label>
+            <input type="text" id="srv-biaya" class="form-control" required placeholder="Contoh: Gratis (Rp 0)" value="Gratis (Rp 0)">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="srv-lokasi">Lokasi Pelayanan</label>
+          <input type="text" id="srv-lokasi" class="form-control" required placeholder="Contoh: Kantor Disdukcapil Tasikmalaya / Kantor Kecamatan">
+        </div>
+
+        <div class="form-group">
+          <label for="srv-persyaratan">Daftar Persyaratan (Satu per baris)</label>
+          <textarea id="srv-persyaratan" class="form-control" style="min-height: 80px; resize: vertical;" required placeholder="Contoh:&#10;Kartu Keluarga Asli&#10;Akta Kelahiran Anak (Fotokopi)&#10;Pasfoto Anak 2x3 (2 lembar)"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="srv-alur">Tahapan Alur Pengurusan (Satu per baris)</label>
+          <textarea id="srv-alur" class="form-control" style="min-height: 80px; resize: vertical;" required placeholder="Contoh:&#10;Pemohon datang menyerahkan berkas di loket&#10;Petugas melakukan entri dan pemeriksaan data&#10;Pencetakan fisik dokumen kependudukan&#10;Dokumen diserahkan ke pemohon"></textarea>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 24px;">
+          <button type="submit" class="btn btn-primary" style="flex: 1; justify-content: center; font-weight: 800;">Simpan Layanan</button>
+          <button type="button" class="btn btn-secondary modal-close-btn" style="flex: 1; justify-content: center;">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL IMPORT EXCEL -->
+  <div id="modal-import-excel" class="modal">
+    <div class="modal-content glass-panel" style="max-width: 540px; margin: 40px auto; border-radius: 16px; border: 1px solid rgba(255,255,255,0.4);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 style="font-weight: 800;"><i data-lucide="file-spreadsheet" style="color: #27ae60; vertical-align: middle; margin-right: 8px;"></i> Impor Data DKB (Excel / CSV)</h3>
+        <button class="btn btn-secondary btn-sm modal-close-btn" style="border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; padding:0;"><i data-lucide="x"></i></button>
+      </div>
+
+      <form id="form-import-excel">
+        <div class="form-row" style="margin-bottom: 16px;">
+          <div class="form-group" style="flex: 1;">
+            <label for="import-tahun">Tahun Target DKB</label>
+            <input type="number" id="import-tahun" class="form-control" required min="2020" max="2030" value="2026">
+          </div>
+          <div class="form-group" style="flex: 1;">
+            <label for="import-semester">Semester Target</label>
+            <select id="import-semester" class="form-control" required>
+              <option value="1" selected>Semester 01</option>
+              <option value="2">Semester 02</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label for="file-excel-input">Pilih Berkas Excel (.xlsx / .xls / .csv)</label>
+          <input type="file" id="file-excel-input" class="form-control" accept=".xlsx, .xls, .csv" required style="padding: 10px; background: white;">
+          <small style="color: rgba(52, 59, 27, 0.7); display: block; margin-top: 6px;">Format berkas harus mencakup kolom: <code>nama</code>, <code>jumlah_penduduk</code>, <code>jumlah_kk</code>, <code>laki_laki</code>, <code>perempuan</code>, dll.</small>
+        </div>
+
+        <div style="background: rgba(39, 174, 96, 0.1); border: 1px solid rgba(39, 174, 96, 0.3); padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 0.85rem;">
+          <i data-lucide="download" style="width: 14px; height: 14px; vertical-align: middle; color: #27ae60; margin-right: 6px;"></i>
+          <strong>Belum punya formatnya?</strong> 
+          <a href="Template_Impor_DKB_Tasikmalaya.xlsx" download style="color: var(--celtic-blue); font-weight: 700; text-decoration: underline; margin-left: 4px;">Unduh Template Excel (.xlsx)</a>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" class="btn btn-secondary modal-close-btn">Batal</button>
+          <button type="submit" class="btn btn-primary" style="background: #27ae60; border-color: #27ae60;"><i data-lucide="upload-cloud"></i> Proses Impor Excel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Dinas Kependudukan dan Pencatatan Sipil Kota Tasikmalaya. Hak Cipta Dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Page JS -->
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Demografi Kecamatan Kota Tasikmalaya 2025</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <div class="logo-text">
+          <span>DISDUKCAPIL</span>
+          <span class="logo-subtitle">KOTA TASIKMALAYA</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li class="nav-item"><a href="index.html"><i data-lucide="layout-dashboard"></i> Beranda</a></li>
+        <li class="nav-item"><a href="peta.html"><i data-lucide="map-pin"></i> Peta GIS</a></li>
+        <li class="nav-item active"><a href="data.html"><i data-lucide="bar-chart-3"></i> Profil Kecamatan</a></li>
+        <li class="nav-item"><a href="pelayanan.html"><i data-lucide="clipboard-list"></i> Pelayanan & IKM</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Header Banner -->
+  <header class="hero container animate-fade-in" style="padding: 40px 0 20px;">
+    <h1>Profil Demografi <span>Kecamatan</span></h1>
+    <p>Gunakan penyaringan data di bawah untuk mengeksplorasi komposisi kependudukan secara detail di setiap wilayah administratif Kota Tasikmalaya.</p>
+  </header>
+
+  <main class="container mb-4">
+    <!-- Filter Bar Card -->
+    <div class="glass-panel filter-bar animate-fade-in delay-1">
+      
+      <!-- Select Period Dropdown -->
+      <div class="filter-item">
+        <label for="select-periode"><i data-lucide="calendar" style="width:14px; height:14px; vertical-align:middle; margin-right:4px;"></i> Pilih Periode DKB</label>
+        <select id="select-periode" class="form-control" style="font-weight: 700;">
+          <option value="">Memuat periode...</option>
+        </select>
+      </div>
+
+      <!-- Select Kecamatan Dropdown -->
+      <div class="filter-item">
+        <label for="select-kecamatan"><i data-lucide="map" style="width:14px; height:14px; vertical-align:middle; margin-right:4px;"></i> Pilih Kecamatan</label>
+        <select id="select-kecamatan" class="form-control">
+          <option value="semua">Semua Kecamatan</option>
+          <!-- Options populated dynamically -->
+        </select>
+      </div>
+
+      <!-- Search Input -->
+      <div class="filter-item">
+        <label for="search-kecamatan"><i data-lucide="search" style="width:14px; height:14px; vertical-align:middle; margin-right:4px;"></i> Cari Nama</label>
+        <input type="text" id="search-kecamatan" class="form-control" placeholder="Ketik nama kecamatan...">
+      </div>
+
+      <!-- Select Category -->
+      <div class="filter-item">
+        <label for="filter-kategori"><i data-lucide="filter" style="width:14px; height:14px; vertical-align:middle; margin-right:4px;"></i> Kategori Data</label>
+        <select id="filter-kategori" class="form-control">
+          <option value="semua">Semua Kategori</option>
+          <option value="gender">Rasio Jenis Kelamin</option>
+          <option value="pendidikan">Tingkat Pendidikan</option>
+          <option value="usia">Kelompok Usia</option>
+          <option value="administrasi">Kepemilikan Dokumen (KTP/KIA)</option>
+        </select>
+      </div>
+
+      <!-- Layout Toggles & Export -->
+      <div style="display: flex; gap: 8px; align-self: flex-end; height: 46px; margin-bottom: 2px;">
+        <button id="view-grid-btn" class="btn btn-primary" title="Tampilan Card"><i data-lucide="layout-grid"></i></button>
+        <button id="view-table-btn" class="btn btn-secondary" title="Tampilan Tabel"><i data-lucide="list"></i></button>
+        <button id="export-json-btn" class="btn btn-success" title="Ekspor Data JSON"><i data-lucide="download"></i> JSON</button>
+      </div>
+
+    </div>
+
+    <!-- Main Data Display Container -->
+    <!-- Grid View Wrapper -->
+    <div id="data-grid-container" class="stat-grid animate-fade-in delay-2" style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); display: grid;">
+      <!-- Dynamic cards injected here -->
+    </div>
+
+    <!-- Table View Wrapper -->
+    <div id="data-table-container" class="table-container animate-fade-in delay-2" style="display: none;">
+      <table>
+        <thead>
+          <tr id="table-headers">
+            <!-- Dynamic headers injected here -->
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <!-- Dynamic rows injected here -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Empty State -->
+    <div id="data-empty-state" class="glass-panel text-center" style="display: none; padding: 50px 20px;">
+      <div style="background: rgba(52, 59, 27, 0.05); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: var(--dark-brown);">
+        <i data-lucide="alert-circle" style="width: 40px; height: 40px;"></i>
+      </div>
+      <h3 style="font-weight: 800;">Data Tidak Ditemukan</h3>
+      <p style="color: rgba(52, 59, 27, 0.6); max-width: 400px; margin: 8px auto 0;">Nama kecamatan atau filter pencarian Anda tidak mencocokkan rekaman data kependudukan apa pun.</p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Dinas Kependudukan dan Pencatatan Sipil Kota Tasikmalaya. Hak Cipta Dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Page JS -->
+  <script src="js/data.js"></script>
+</body>
+</html>

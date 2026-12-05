@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Pelayanan & Survei IKM - Disdukcapil Tasikmalaya 2025</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <div class="logo-text">
+          <span>DISDUKCAPIL</span>
+          <span class="logo-subtitle">KOTA TASIKMALAYA</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li class="nav-item"><a href="index.html"><i data-lucide="layout-dashboard"></i> Beranda</a></li>
+        <li class="nav-item"><a href="peta.html"><i data-lucide="map-pin"></i> Peta GIS</a></li>
+        <li class="nav-item"><a href="data.html"><i data-lucide="bar-chart-3"></i> Profil Kecamatan</a></li>
+        <li class="nav-item active"><a href="pelayanan.html"><i data-lucide="clipboard-list"></i> Pelayanan & IKM</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Banner -->
+  <header class="hero container animate-fade-in" style="padding: 40px 0 20px;">
+    <h1>Panduan Pelayanan & <span>Survei IKM</span></h1>
+    <p>Akses tata cara registrasi kependudukan dan berikan penilaian pelayanan Anda untuk membantu meningkatkan mutu reformasi birokrasi kami.</p>
+  </header>
+
+  <main class="container mb-4">
+    <!-- Callout Banner -->
+    <div class="glass-panel animate-fade-in delay-1 mb-4" style="background: rgba(200, 214, 155, 0.35); border: 1.5px solid var(--tea-green); display: flex; align-items: center; gap: 16px; padding: 16px 24px;">
+      <div style="background: var(--dark-brown); color: var(--ivory); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;">
+        <i data-lucide="info"></i>
+      </div>
+      <div>
+        <h4 style="font-weight: 800;">MAKLUMAT PELAYANAN</h4>
+        <p style="font-size: 0.9rem; font-weight: 500; color: rgba(52, 59, 27, 0.85);">Seluruh pengurusan dokumen administrasi kependudukan di Dinas Kependudukan dan Pencatatan Sipil Kota Tasikmalaya diproses secara <strong>GRATIS (Rp 0)</strong>. Laporkan jika ada pungutan liar!</p>
+      </div>
+    </div>
+
+    <!-- Split Grid Layout -->
+    <div class="charts-grid animate-fade-in delay-2">
+      
+      <!-- Left Column: Services Guides (Accordion) -->
+      <div>
+        <h3 class="mb-2" style="font-weight: 800; display: flex; align-items: center; gap: 10px;">
+          <i data-lucide="book-open" style="color: var(--celtic-blue);"></i> Panduan Persyaratan SOP
+        </h3>
+        
+        <!-- Accordion container -->
+        <div id="services-accordion" class="accordion">
+          <!-- Dynamic loading indicator -->
+          <div class="glass-panel text-center" style="padding: 30px;">
+            <div style="font-weight: 600; color: rgba(52, 59, 27, 0.5);">Memuat panduan pelayanan...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Survei IKM -->
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        
+        <!-- Live Rating Score Widget -->
+        <div class="glass-panel" style="border-left: 5px solid var(--celtic-blue); display: flex; align-items: center; justify-content: space-between; padding: 20px;">
+          <div>
+            <div style="font-size: 0.75rem; font-weight: 700; color: rgba(52, 59, 27, 0.5); text-transform: uppercase;">Indeks Kepuasan Terkini</div>
+            <div style="font-size: 1.8rem; font-weight: 800; color: var(--dark-brown); margin: 2px 0;" id="live-ikm-avg">- / 5.0</div>
+            <div style="font-size: 0.85rem; color: rgba(52, 59, 27, 0.7);" id="live-ikm-label">Mutu Pelayanan: -</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 2.2rem; font-weight: 800; color: var(--celtic-blue);" id="live-ikm-pct">-%</div>
+            <div style="font-size: 0.75rem; color: rgba(52, 59, 27, 0.5); font-weight: 700;" id="live-ikm-respondents">0 Responden</div>
+          </div>
+        </div>
+
+        <!-- Survey Submission Card -->
+        <div class="glass-panel">
+          <h3 class="mb-2" style="font-weight: 800; display: flex; align-items: center; gap: 10px;">
+            <i data-lucide="heart-handshake" style="color: var(--celtic-blue);"></i> Kuesioner IKM
+          </h3>
+          <p style="font-size: 0.85rem; color: rgba(52, 59, 27, 0.7); margin-bottom: 20px;">Bantu kami terus berbenah. Bagikan pengalaman pelayanan pencatatan sipil Anda melalui formulir di bawah ini.</p>
+
+          <!-- Survey Form -->
+          <form id="survey-form">
+            <div class="form-group">
+              <label for="survey-nama">Nama Responden (Lengkap / Anonim)</label>
+              <input type="text" id="survey-nama" class="form-control" placeholder="Contoh: Rian Hendrayana" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="survey-nik">NIK (16 Digit)</label>
+                <input type="text" id="survey-nik" class="form-control" placeholder="Contoh: 3278xxxxxxxxxxxx" pattern="\d{16}" title="NIK harus berupa 16 digit angka" required>
+              </div>
+              <div class="form-group">
+                <label for="survey-email">Email Aktif</label>
+                <input type="email" id="survey-email" class="form-control" placeholder="Contoh: rian@domain.com" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="survey-layanan">Layanan yang Digunakan</label>
+              <select id="survey-layanan" class="form-control" required>
+                <option value="" disabled selected>-- Pilih Jenis Layanan --</option>
+                <!-- Injected dynamically -->
+              </select>
+            </div>
+
+            <!-- Rating Selector -->
+            <div class="form-group">
+              <label>Tingkat Kepuasan Pelayanan</label>
+              <div class="rating-group">
+                <div class="rating-btn" data-value="1">
+                  <span class="rating-emoji">😠</span>
+                  <span class="rating-label">Buruk</span>
+                </div>
+                <div class="rating-btn" data-value="2">
+                  <span class="rating-emoji">🙁</span>
+                  <span class="rating-label">Kurang</span>
+                </div>
+                <div class="rating-btn" data-value="3">
+                  <span class="rating-emoji">😐</span>
+                  <span class="rating-label">Cukup</span>
+                </div>
+                <div class="rating-btn" data-value="4">
+                  <span class="rating-emoji">🙂</span>
+                  <span class="rating-label">Baik</span>
+                </div>
+                <div class="rating-btn" data-value="5">
+                  <span class="rating-emoji">😀</span>
+                  <span class="rating-label">Sangat Baik</span>
+                </div>
+              </div>
+              <!-- Hidden input for form capture -->
+              <input type="hidden" id="survey-nilai" value="" required>
+            </div>
+
+            <div class="form-group">
+              <label for="survey-saran">Saran & Kritik Masukan</label>
+              <textarea id="survey-saran" class="form-control" style="min-height: 80px; resize: vertical;" placeholder="Tuliskan keluhan atau masukan perbaikan..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; font-weight: 800; font-size: 1rem;">
+              <i data-lucide="send"></i> Kirim Survei Kepuasan
+            </button>
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Success Toast Alert -->
+  <div id="survey-success-toast" style="display: none; position: fixed; top: 30px; right: 30px; z-index: 10000; background: rgba(52, 59, 27, 0.95); border: 2px dashed var(--tea-green); border-radius: var(--border-radius-md); padding: 18px 24px; color: white; box-shadow: var(--glass-shadow-hover); max-width: 350px;" class="animate-fade-in">
+    <div style="display: flex; gap: 12px; align-items: flex-start;">
+      <div style="background: var(--tea-green); color: var(--dark-brown); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">✓</div>
+      <div>
+        <h4 style="font-weight: 800; margin-bottom: 2px;">Kirim Berhasil!</h4>
+        <p style="font-size: 0.8rem; color: rgba(255,255,255,0.8);">Terima kasih atas partisipasi Anda dalam meningkatkan kualitas pelayanan Disdukcapil.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Dinas Kependudukan dan Pencatatan Sipil Kota Tasikmalaya. Hak Cipta Dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Page JS -->
+  <script src="js/pelayanan.js"></script>
+</body>
+</html>

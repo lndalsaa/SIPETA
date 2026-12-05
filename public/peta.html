@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Sebaran Geospasial Kependudukan - Kota Tasikmalaya 2025</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <div class="logo-text">
+          <span>DISDUKCAPIL</span>
+          <span class="logo-subtitle">KOTA TASIKMALAYA</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li class="nav-item"><a href="index.html"><i data-lucide="layout-dashboard"></i> Beranda</a></li>
+        <li class="nav-item active"><a href="peta.html"><i data-lucide="map-pin"></i> Peta GIS</a></li>
+        <li class="nav-item"><a href="data.html"><i data-lucide="bar-chart-3"></i> Profil Kecamatan</a></li>
+        <li class="nav-item"><a href="pelayanan.html"><i data-lucide="clipboard-list"></i> Pelayanan & IKM</a></li>
+        <li class="nav-item"><a href="admin.html"><i data-lucide="shield-check"></i> Admin</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- GIS Container -->
+  <main class="container mt-4 mb-4">
+    <div class="map-layout">
+      
+      <!-- Left Column: The Map -->
+      <div class="map-wrapper animate-fade-in">
+        <div id="map"></div>
+        
+        <!-- Toggle Map Engine Badge -->
+        <div id="map-engine-badge" style="position: absolute; bottom: 20px; left: 20px; z-index: 10; background: rgba(52, 59, 27, 0.85); color: white; padding: 6px 12px; border-radius: var(--border-radius-sm); font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 8px; border: 1px solid rgba(255, 255, 255, 0.2);">
+          <span style="width: 8px; height: 8px; border-radius: 50%; background: #4facfe; display: inline-block;"></span>
+          Google Maps GIS Engine
+        </div>
+      </div>
+
+      <!-- Right Column: Sidebar Details -->
+      <div class="map-sidebar animate-fade-in delay-1">
+        
+        <!-- Kecamatan Dropdown Selector (FAST NAVIGATION) -->
+        <div class="glass-panel" style="padding: 16px; border-left: 5px solid var(--celtic-blue);">
+          <label for="select-kecamatan-map" style="font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; margin-bottom: 8px; text-transform: uppercase; color: var(--dark-brown);">
+            <i data-lucide="compass" style="width:14px; height:14px; color: var(--celtic-blue);"></i> Pilih Kecamatan Spasial
+          </label>
+          <select id="select-kecamatan-map" class="form-control">
+            <option value="" selected>-- Cari & Pilih Kecamatan --</option>
+            <!-- Options populated dynamically -->
+          </select>
+        </div>
+
+        <!-- Default State card -->
+        <div id="sidebar-default" class="glass-panel text-center" style="display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 250px; gap: 16px;">
+          <div style="background: rgba(57, 113, 184, 0.1); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--celtic-blue);">
+            <i data-lucide="map-pinned" style="width: 40px; height: 40px;"></i>
+          </div>
+          <h3 style="font-weight: 800;">Sebaran Geospasial</h3>
+          <p style="font-size: 0.9rem; color: rgba(52, 59, 27, 0.7);">Silakan pilih kecamatan melalui dropdown di atas atau klik salah satu marker pin pada Google Maps untuk melihat statistik demografi lengkap.</p>
+        </div>
+
+        <!-- Selected State Card -->
+        <div id="sidebar-details" class="glass-panel map-sidebar-card" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+            <div>
+              <span class="badge badge-info" style="margin-bottom: 4px;">Kecamatan</span>
+              <h2 id="detail-nama" style="font-weight: 800; font-size: 1.8rem; line-height: 1.2;">-</h2>
+            </div>
+            <button id="btn-close-detail" class="btn btn-secondary btn-sm" style="padding: 4px 8px; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;"><i data-lucide="x"></i></button>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(52, 59, 27, 0.1); padding-bottom: 8px;">
+              <span style="font-size: 0.9rem; color: rgba(52, 59, 27, 0.7);">Luas Wilayah</span>
+              <span style="font-weight: 700;" id="detail-luas">- km²</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(52, 59, 27, 0.1); padding-bottom: 8px;">
+              <span style="font-size: 0.9rem; color: rgba(52, 59, 27, 0.7);">Jumlah Penduduk</span>
+              <span style="font-weight: 700;" id="detail-penduduk">- jiwa</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(52, 59, 27, 0.1); padding-bottom: 8px;">
+              <span style="font-size: 0.9rem; color: rgba(52, 59, 27, 0.7);">Kepadatan Penduduk</span>
+              <span style="font-weight: 700;" id="detail-kepadatan">- jiwa/km²</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(52, 59, 27, 0.1); padding-bottom: 8px;">
+              <span style="font-size: 0.9rem; color: rgba(52, 59, 27, 0.7);">Jumlah KK</span>
+              <span style="font-weight: 700;" id="detail-kk">- KK</span>
+            </div>
+          </div>
+
+          <!-- Progress: Sex Ratio -->
+          <div class="mb-4">
+            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px;">
+              <span>Rasio Jenis Kelamin</span>
+              <span id="detail-sex-ratio">-</span>
+            </div>
+            <!-- Progress Bar -->
+            <div style="height: 10px; background: rgba(57, 113, 184, 0.2); border-radius: 5px; overflow: hidden; display: flex;">
+              <div id="detail-laki-bar" style="width: 50%; background: var(--celtic-blue); height: 100%;"></div>
+              <div id="detail-perempuan-bar" style="width: 50%; background: var(--tea-green); height: 100%;"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: rgba(52, 59, 27, 0.6); margin-top: 4px;">
+              <span id="detail-laki-count">- L</span>
+              <span id="detail-perempuan-count">- P</span>
+            </div>
+          </div>
+
+          <!-- Progress Documents -->
+          <div class="mb-4">
+            <h4 style="font-size: 0.9rem; font-weight: 800; margin-bottom: 8px; text-transform: uppercase; color: rgba(52, 59, 27, 0.6); letter-spacing: 0.5px;">Kepatuhan Dokumen</h4>
+            
+            <div class="mb-2">
+              <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">
+                <span>Kepemilikan KTP-el (Wajib KTP)</span>
+                <span id="detail-ktp-pct">-</span>
+              </div>
+              <div style="height: 8px; background: rgba(52, 59, 27, 0.08); border-radius: 4px; overflow: hidden;">
+                <div id="detail-ktp-bar" style="width: 0%; background: var(--celtic-blue); height: 100%; transition: width 0.4s ease;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">
+                <span>Kepemilikan KIA</span>
+                <span id="detail-kia-pct">-</span>
+              </div>
+              <div style="height: 8px; background: rgba(52, 59, 27, 0.08); border-radius: 4px; overflow: hidden;">
+                <div id="detail-kia-bar" style="width: 0%; background: var(--tea-green); height: 100%; transition: width 0.4s ease;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts in sidebar -->
+          <div>
+            <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+              <button id="btn-chart-edu" class="btn btn-primary btn-sm" style="flex:1; font-weight: 700; font-size: 0.8rem; padding: 6px;">Pendidikan</button>
+              <button id="btn-chart-age" class="btn btn-secondary btn-sm" style="flex:1; font-weight: 700; font-size: 0.8rem; padding: 6px;">Kelompok Usia</button>
+            </div>
+            <div style="position: relative; height: 180px;">
+              <canvas id="sidebar-chart"></canvas>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Dinas Kependudukan dan Pencatatan Sipil Kota Tasikmalaya. Hak Cipta Dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Maps JS API (callback triggers initMap in public/js/peta.js) -->
+  <script src="https://maps.googleapis.com/maps/api/js?callback=initMap&v=weekly" async defer></script>
+  <!-- Peta Script -->
+  <script src="js/peta.js"></script>
+</body>
+</html>
